@@ -1,0 +1,17 @@
+# One row. The plugin publishes the `niu` tool itself; it does not take ctx.shell.
+#
+# `hidePwsh: true` suppresses the host PowerShell tool per agent scope, and only
+# once the niu replacement is verified as admitted. Turning it off leaves pwsh
+# visible beside niu.
+#
+# `niuPath` is empty by default: the bundled pinned payload under
+# runtime/win32-x64/niubash is used, and a provisioned copy under
+# <DSH_HOME>/dsh-ops/shells/niubash outranks it when present.
+- insert:
+    - id: dsh-niubash-shell
+      name: dsh-niubash-shell
+      config:
+        niuPath: ""
+        hidePwsh: true
+        publishNiuTool: true
+        extraGuidance: ""
