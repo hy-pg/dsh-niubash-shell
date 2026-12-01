@@ -172,7 +172,6 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
 lib64/
 parts/
 sdist/
@@ -182,6 +181,13 @@ share/python-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+
+# Python's build output lives in lib/ and lib64/, but this package's own source
+# does too: `lib/` is the published entry point (`main: lib/index.js`). Ignoring
+# it silently dropped every new file under lib/ from the repo — the ignore rule
+# never applied to already-tracked files, so the gap only showed up on the first
+# file added after the fact. Scope the rule to the Python build directory instead.
+/lib64/
 MANIFEST
 
 # PyInstaller
