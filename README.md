@@ -1,6 +1,6 @@
 # dsh-niubash-shell
 
-给 DeepSeek Harness 换上一个 Bash 工具 `niu`，并在挂载期间把宿主的 `pwsh` 隐藏起来。随包自带固定版本的 Niubash 运行时，装好即可用，不需要另外下载任何东西。
+让 DeepSeek Harness 使用 niubash 作为 shell ，并在挂载期间把 pwsh 隐藏起来，随包自带Niubash 1.5.0运行时，装好即可用，不需要另外下载任何东西。
 
 ## 做了什么
 
