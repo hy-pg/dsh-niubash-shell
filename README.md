@@ -13,7 +13,7 @@
 
 ## 安装
 
-**DSH Desktop：** 打开 **设置 → 插件**，搜索 `dsh-niubash-shell`，点安装，然后重启。
+**DSH Desktop： 插件 > 添加插件**，输入 `dsh-niubash-shell`，点安装，然后重启。
 
 **或者自定义 profile：** 把 `<profile>` 换成`web`或`desktop`：
 
@@ -23,13 +23,18 @@ dsh plugin --profile <profile> add dsh-niubash-shell
 
 装完重启。
 
-卸载：
+## 卸载
+
+**DSH Desktop：** 在 **插件** 里删除。
+**或者：**
 
 ```sh
 dsh plugin --profile <profile> remove dsh-niubash-shell
 ```
 
 然后重启。`pwsh` 工具会随插件一起恢复。
+
+**卸载后需要手动删除运行时缓存。** 插件首次运行时会把自己解包到 `~/.dsh/dsh-niubash-shell/`（约 108 MB），这个目录不会随卸载一起删除，需要手动清理。
 
 ## License
 
