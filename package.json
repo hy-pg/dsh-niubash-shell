@@ -1,8 +1,9 @@
 {
   "name": "dsh-niubash-shell",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Niubash-backed Bash shell tool (niu) for DeepSeek Harness, with host PowerShell suppression and a bundled pinned Niubash payload",
   "license": "MIT",
+  "author": "hy-pg",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -11,16 +12,34 @@
     },
     "./package.json": "./package.json"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hy-pg/dsh-niubash-shell.git"
+  },
+  "homepage": "https://github.com/hy-pg/dsh-niubash-shell#readme",
+  "bugs": {
+    "url": "https://github.com/hy-pg/dsh-niubash-shell/issues"
+  },
   "files": [
     "lib",
     "runtime",
+    "bin",
+    "scripts",
     "cordis.patch.yml",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
   ],
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
+  },
+  "scripts": {
+    "verify": "node scripts/verify.mjs",
+    "test": "node scripts/verify.mjs",
+    "prepack": "node scripts/verify.mjs",
+    "prepublishOnly": "node scripts/verify.mjs --strict"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "~4.1.0",
@@ -42,13 +61,16 @@
     "arm64"
   ],
   "engines": {
-    "node": "^22.19 || >=24"
+    "node": "^22.19 || >=24",
+    "dsh": ">=0.2.2-rc.1 <0.2.3-0"
   },
   "keywords": [
     "dsh",
     "dsh-plugin",
     "deepseek-harness",
     "niubash",
-    "bash"
+    "bash",
+    "shell",
+    "windows"
   ]
 }
