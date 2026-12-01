@@ -1,6 +1,6 @@
 {
   "name": "dsh-niubash-shell",
-  "version": "0.2.0",
+  "version": "0.1.1",
   "description": "让 DeepSeek Harness 使用 niubash 作为 shell ，并在挂载期间把 pwsh 隐藏起来，随包自带Niubash 1.5.0运行时",
   "license": "MIT",
   "author": "hy-pg",

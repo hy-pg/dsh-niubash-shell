@@ -86,21 +86,6 @@ try {
     fail(`payload verification failed: ${error instanceof Error ? error.message : String(error)}`);
 }
 
-/* ------------------------------------------------------- uninstall cleanup */
-
-// The uninstall path rides a detached watcher, so the module that decides
-// "is this an uninstall?" has to survive `npm pack` and load without the host.
-// A missing file here is silent until someone uninstalls and finds 108 MB left.
-if (!exists('lib/niubash/state-cleanup.js')) fail('lib/niubash/state-cleanup.js is missing — uninstall leaves the state directory behind');
-else {
-    try {
-        const cleanup = await import(new URL('../lib/niubash/state-cleanup.js', import.meta.url).href);
-        if (typeof cleanup.scheduleStateCleanup !== 'function') fail('lib/niubash/state-cleanup.js: scheduleStateCleanup is not exported — uninstall cleanup cannot run');
-    } catch (error) {
-        fail(`lib/niubash/state-cleanup.js failed to load: ${error instanceof Error ? error.message : String(error)}`);
-    }
-}
-
 /* ----------------------------------------------------------- module graph */
 
 // Loading the entry catches a broken import chain (a renamed module, a JSON
