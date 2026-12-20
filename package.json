@@ -41,8 +41,8 @@
     "prepublishOnly": "node scripts/verify.mjs --strict"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0",
-    "@deepseek-ai/dsh": ">=0.2.2-rc.1 <0.2.3-0"
+    "@deepseek-ai/cordis": "~4.2.1",
+    "@deepseek-ai/dsh": ">= 0.3.0-rc.4 <0.4.0-0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": {
@@ -61,7 +61,7 @@
   ],
   "engines": {
     "node": "^22.19 || >=24",
-    "dsh": ">=0.2.2-rc.1 <0.2.3-0"
+    "dsh": ">= 0.3.0-rc.4 <0.4.0-0"
   },
   "keywords": [
     "dsh",
